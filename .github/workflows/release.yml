@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -84,6 +85,25 @@ jobs:
 
           cd "$STAGE_DIR"
           zip -r "$GITHUB_WORKSPACE/$PLUGIN_SLUG.zip" .
+
+      - name: Attest versioned release zip
+        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4
+        with:
+          subject-path: ${{ env.PLUGIN_SLUG }}-${{ steps.version.outputs.version }}.zip
+
+      - name: Attest update-delivery zip
+        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4
+        with:
+          subject-path: ${{ env.PLUGIN_SLUG }}.zip
+
+      - name: Verify release zip attestations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh attestation verify "${{ env.PLUGIN_SLUG }}-${{ steps.version.outputs.version }}.zip" -R "$GITHUB_REPOSITORY"
+          gh attestation verify "${{ env.PLUGIN_SLUG }}.zip" -R "$GITHUB_REPOSITORY"
 
       - name: Upload GitHub release asset
         uses: softprops/action-gh-release@v2
