@@ -52,3 +52,5 @@ The build emits `build/match-finder.js` and `build/match-finder.css`, which are 
 
 ## License
 GPL-2.0-or-later. See [`license.txt`](license.txt).
+
+These licensing choices are guided by Fortney Manufacturing LLC's [Open Source, Community Stewardship & Intellectual Property Policy](https://github.com/FortneyManufacturingLLC/governance#readme), which explains how we choose licenses, handle contributions, and offer alternative commercial licensing.
